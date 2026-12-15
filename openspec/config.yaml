@@ -1,0 +1,26 @@
+schema: spec-driven
+
+context: |
+  Multi-tenant clinic appointment SaaS (MVP). Approved design lives in docs/planning/
+  (architecture-design.md, database-design.md, api-design.md, testing-strategy.md,
+  deployment-design.md, implementation-roadmap.md). Artifacts must stay consistent with those
+  documents; if a change alters a design decision, update the document in the same change.
+  Fixed constraints:
+  - Shared database, tenant_id on every tenant-owned row. Tenant comes only from the session
+    claim (/api/app) or the clinic slug (/api/public); never from client-supplied tenant ids.
+    Cross-tenant ids behave exactly like non-existent ids (404).
+  - Instants stored in UTC; clinic-local schedules interpreted in the clinic's IANA time zone
+    (default Asia/Manila).
+  - Booking overlap prevention is enforced by the database, not only the application.
+  - Notifications are email-only in the MVP, delivered asynchronously from an outbox; SMS is deferred.
+  - Free/open-source tools only; no paid services or cloud resources without explicit user approval.
+  - Test-Driven Development with real PostgreSQL (Testcontainers) for integration tests.
+
+rules:
+  specs:
+    - Every requirement touching tenant-owned data includes at least one cross-tenant scenario.
+    - Public (unauthenticated) behaviour states exactly which fields may be exposed.
+  tasks:
+    - Order tasks test-first; each task names the failing test or check that proves it done.
+    - Each task group lands its own tests, docs, and isolation coverage for new endpoints.
+    - Keep tasks small enough for one focused session.

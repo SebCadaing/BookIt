@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "graphify@anthropic-plugin-directory": true,
+    "superpowers@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "unslop@anthropic-plugin-directory": true
+  }
+}
