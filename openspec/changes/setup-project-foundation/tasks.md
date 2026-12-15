@@ -2,9 +2,9 @@
 
 ## 1. Repository and backend skeleton
 
-- [ ] 1.1 Add `global.json` (SDK 10.0.x), `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, `.editorconfig`, `.gitignore`; verify `dotnet build` succeeds on an empty solution
-- [ ] 1.2 Create `ClinicBooking.Core`, `ClinicBooking.Api`, `ClinicBooking.Core.Tests`, `ClinicBooking.Api.Tests` projects with references per architecture-design §3.1; verify `dotnet test` runs (zero tests, exit 0)
-- [ ] 1.3 Add banned-API analyzer forbidding `DateTime.Now/UtcNow` and `DateTimeOffset.Now/UtcNow`; register `TimeProvider.System`; verify a deliberate violation fails the build, then remove it
+- [x] 1.1 Add `global.json` (SDK 10.0.x), `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, `.editorconfig`, `.gitignore`; verify `dotnet build` succeeds on an empty solution
+- [x] 1.2 Create `ClinicBooking.Core`, `ClinicBooking.Api`, `ClinicBooking.Core.Tests`, `ClinicBooking.Api.Tests` projects with references per architecture-design §3.1; verify `dotnet test` runs (zero tests, exit 0)
+- [x] 1.3 Add banned-API analyzer forbidding `DateTime.Now/UtcNow` and `DateTimeOffset.Now/UtcNow`; register `TimeProvider.System`; verify a deliberate violation fails the build, then remove it
 
 ## 2. Local environment
 
