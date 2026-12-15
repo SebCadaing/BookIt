@@ -8,8 +8,8 @@
 
 ## 2. Local environment
 
-- [ ] 2.1 Add `docker-compose.yml` (postgres:17-alpine with volume, axllent/mailpit) and `.env.example`; verify `docker compose up -d` gives a reachable Postgres on 5432 and the Mailpit UI on 8025
-- [ ] 2.2 Add `README.md` "Getting started" (prerequisites, compose, user-secrets, run commands); verify by following it on a clean clone
+- [x] 2.1 Add `docker-compose.yml` (postgres:17-alpine with volume, axllent/mailpit) and `.env.example`; verify `docker compose up -d` gives a reachable Postgres on 5432 and the Mailpit UI on 8025
+- [x] 2.2 Add `README.md` "Getting started" (prerequisites, compose, user-secrets, run commands); verify by following it on a clean clone
 
 ## 3. Persistence and test harness
 
