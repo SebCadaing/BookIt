@@ -2,21 +2,21 @@
 
 ## 1. Repository and backend skeleton
 
-- [ ] 1.1 Add `global.json` (SDK 10.0.x), `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, `.editorconfig`, `.gitignore`; verify `dotnet build` succeeds on an empty solution
-- [ ] 1.2 Create `ClinicBooking.Core`, `ClinicBooking.Api`, `ClinicBooking.Core.Tests`, `ClinicBooking.Api.Tests` projects with references per architecture-design §3.1; verify `dotnet test` runs (zero tests, exit 0)
-- [ ] 1.3 Add banned-API analyzer forbidding `DateTime.Now/UtcNow` and `DateTimeOffset.Now/UtcNow`; register `TimeProvider.System`; verify a deliberate violation fails the build, then remove it
+- [x] 1.1 Add `global.json` (SDK 10.0.x), `Directory.Build.props` (nullable, warnings as errors, analyzers), `Directory.Packages.props`, `.editorconfig`, `.gitignore`; verify `dotnet build` succeeds on an empty solution
+- [x] 1.2 Create `ClinicBooking.Core`, `ClinicBooking.Api`, `ClinicBooking.Core.Tests`, `ClinicBooking.Api.Tests` projects with references per architecture-design §3.1; verify `dotnet test` runs (zero tests, exit 0)
+- [x] 1.3 Add banned-API analyzer forbidding `DateTime.Now/UtcNow` and `DateTimeOffset.Now/UtcNow`; register `TimeProvider.System`; verify a deliberate violation fails the build, then remove it
 
 ## 2. Local environment
 
-- [ ] 2.1 Add `docker-compose.yml` (postgres:17-alpine with volume, axllent/mailpit) and `.env.example`; verify `docker compose up -d` gives a reachable Postgres on 5432 and the Mailpit UI on 8025
-- [ ] 2.2 Add `README.md` "Getting started" (prerequisites, compose, user-secrets, run commands); verify by following it on a clean clone
+- [x] 2.1 Add `docker-compose.yml` (postgres:17-alpine with volume, axllent/mailpit) and `.env.example`; verify `docker compose up -d` gives a reachable Postgres on 5432 and the Mailpit UI on 8025
+- [x] 2.2 Add `README.md` "Getting started" (prerequisites, compose, user-secrets, run commands); verify by following it on a clean clone
 
 ## 3. Persistence and test harness
 
-- [ ] 3.1 Write a failing integration test: `ApiFactory` starts against a Testcontainers PostgreSQL and `GET /health/live` returns 200
-- [ ] 3.2 Wire `AppDbContext` (Npgsql, snake_case naming), Data Protection keys table, initial migration, dev-only auto-migrate flag; make 3.1 pass
-- [ ] 3.3 Add Respawn reset between tests (excluding `__EFMigrationsHistory`) and `FakeTimeProvider` injection in `ApiFactory`; verify with a test that writes a row in test A and sees an empty table in test B
-- [ ] 3.4 Write failing tests for `/health/ready` (200 when migrated; 503 when the connection string points to a stopped container), then implement the health checks
+- [x] 3.1 Write a failing integration test: `ApiFactory` starts against a Testcontainers PostgreSQL and `GET /health/live` returns 200
+- [x] 3.2 Wire `AppDbContext` (Npgsql, snake_case naming), Data Protection keys table, initial migration, dev-only auto-migrate flag; make 3.1 pass
+- [x] 3.3 Add Respawn reset between tests (excluding `__EFMigrationsHistory`) and `FakeTimeProvider` injection in `ApiFactory`; verify with a test that writes a row in test A and sees an empty table in test B
+- [x] 3.4 Write failing tests for `/health/ready` (200 when migrated; 503 when the connection string points to a stopped container), then implement the health checks
 
 ## 4. API conventions
 
