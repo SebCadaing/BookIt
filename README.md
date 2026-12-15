@@ -66,6 +66,22 @@ All ports bind to `127.0.0.1` only. Stop the stack with `docker compose down`. A
 - Integration tests start their own PostgreSQL through Testcontainers, so they need Docker but not `docker compose up`.
 - `dotnet test` exits with code 8 while a project has zero tests. This is expected only until the first test exists.
 
+## Database migrations
+
+EF Core migrations live in `src/ClinicBooking.Api/Infrastructure/Persistence/Migrations`. The `dotnet-ef` tool is pinned in `dotnet-tools.json`.
+
+```bash
+dotnet tool restore
+dotnet ef migrations add <Name> --project src/ClinicBooking.Api --output-dir Infrastructure/Persistence/Migrations
+dotnet ef migrations has-pending-model-changes --project src/ClinicBooking.Api   # also run in CI
+```
+
+In the Development environment the API applies migrations at startup (`Database:AutoMigrate` in `appsettings.Development.json`). Other environments never auto-migrate.
+
+## Health endpoints
+
+`GET /health/live` reports that the process is running. `GET /health/ready` returns 200 only when the database is reachable and fully migrated, and 503 otherwise. Neither needs authentication or exposes configuration.
+
 ## Troubleshooting
 
 - **`An Application Control policy has blocked this file`:** you are running on the Windows side with Smart App Control enabled. Use WSL2 as described above.

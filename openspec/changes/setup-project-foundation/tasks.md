@@ -13,10 +13,10 @@
 
 ## 3. Persistence and test harness
 
-- [ ] 3.1 Write a failing integration test: `ApiFactory` starts against a Testcontainers PostgreSQL and `GET /health/live` returns 200
-- [ ] 3.2 Wire `AppDbContext` (Npgsql, snake_case naming), Data Protection keys table, initial migration, dev-only auto-migrate flag; make 3.1 pass
-- [ ] 3.3 Add Respawn reset between tests (excluding `__EFMigrationsHistory`) and `FakeTimeProvider` injection in `ApiFactory`; verify with a test that writes a row in test A and sees an empty table in test B
-- [ ] 3.4 Write failing tests for `/health/ready` (200 when migrated; 503 when the connection string points to a stopped container), then implement the health checks
+- [x] 3.1 Write a failing integration test: `ApiFactory` starts against a Testcontainers PostgreSQL and `GET /health/live` returns 200
+- [x] 3.2 Wire `AppDbContext` (Npgsql, snake_case naming), Data Protection keys table, initial migration, dev-only auto-migrate flag; make 3.1 pass
+- [x] 3.3 Add Respawn reset between tests (excluding `__EFMigrationsHistory`) and `FakeTimeProvider` injection in `ApiFactory`; verify with a test that writes a row in test A and sees an empty table in test B
+- [x] 3.4 Write failing tests for `/health/ready` (200 when migrated; 503 when the connection string points to a stopped container), then implement the health checks
 
 ## 4. API conventions
 
